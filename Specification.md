@@ -1,5 +1,25 @@
 # Specification
 
+## Project Components
+
+```mermaid
+
+---
+title: Component diagram
+---
+
+```
+
+```mermaid
+
+---
+title: File diagram
+---
+
+```
+
+
+
 ## Project Database
 
 ### Database diagram
