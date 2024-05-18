@@ -8,6 +8,17 @@
 title: Component diagram
 ---
 
+
+classDiagram
+
+    namespace Application {
+
+        class System {
+            <<component>>
+        }
+
+    }
+
 ```
 
 ```mermaid
@@ -15,6 +26,10 @@ title: Component diagram
 ---
 title: File diagram
 ---
+
+flowchart TD
+
+
 
 ```
 
