@@ -1,5 +1,52 @@
 # Specification
 
+## Project Objects
+
+### User Object
+
+Variables:
+- **`login`**, represents user's login;
+- **`password`**, represents user's password;
+- **`status`**, represents user's status.
+
+Functions:
+- **`register()`** - function for registering user in the system, returns bool-status of success;
+- **`authorization()`** - function for checking the status of user in the system, returns status.
+
+Enumeration (Status):
+- **`GUEST: 0`** - guest of the system, observing rights;
+- **`CUSTOMER: 1`** - user-customer of the system, observing & shopping rights;
+- **`MANUFACTURER: 2`** - user-manufacturer of the system, observing & offering rights.
+
+### Class diagram
+
+```mermaid
+
+---
+title: Object diagram
+---
+
+classDiagram
+
+class Status {
+    <<enumeration>>
+    GUEST
+    CUSTOMER
+    MANUFACTURER
+}
+
+class User {
+    -login : string
+    -password : string
+    -status: Status
+    +register() bool
+    +authorization() Status
+}
+
+User <-- "1" Status
+
+```
+
 ## Project Components
 
 ```mermaid
@@ -7,7 +54,6 @@
 ---
 title: Component diagram
 ---
-
 
 classDiagram
 
@@ -29,11 +75,7 @@ title: File diagram
 
 flowchart TD
 
-
-
 ```
-
-
 
 ## Project Database
 
