@@ -10,8 +10,31 @@ title: Case diagram
 
 flowchart TD;
 
-   User((User))-->Action_1[Register]-->Action_2[Authorisation]-->Application((Application))-->Action_3[Validate]-->Database[(Database)]
-   User((User))-. Customer .->Action_4[View]-->Application((Application))-->Action_5[Upload]-->Database[(Database)]   
+   User((User))-->Action_1[Register]-->Action_2[Authorization]-->Application((Application))-->Action_3[Validate]-->Database[(Database)]
+
+   User((User))---Manufacturer((Manufacturer))-->Action_4[View application]  
+   Action_9[View gallery]-->Action_16[Add product]-->Application((Application))
+   Manufacturer((Manufacturer))-->Action_8[View profile]
+   Manufacturer((Manufacturer))-->Action_9[View gallery]
+   
+
+   User((User))---Customer((Customer))-->Action_4[View application]-->Application((Application))-->Action_5[Upload]-->Database[(Database)]-. Update view .->User((User))   
+   Action_6[View map]---GeoAPI((GeoAPI))-->Action_10[Tag delivery]-->Application((Application))
+   Action_9[View gallery]-->Action_14[View product]-->Application((Application))
+   Action_9[View gallery]-->Action_15[Order product]-->Application((Application))
+   Action_8[View profile]-->Action_13[Update profile]-->Application((Application))
+   Action_7[View cart]-->Action_11[Update cart]-->Application((Application))
+   Action_7[View cart]-->Action_12[Make order]-->Application((Application))
+   Customer((Customer))-->Action_6[View map]-->Action_4[View application]
+   Customer((Customer))-->Action_7[View cart]-->Action_4[View application]
+   Customer((Customer))-->Action_8[View profile]-->Action_4[View application]
+   Customer((Customer))-->Action_9[View gallery]-->Action_4[View application]
+   
+
+
+
+   Manufacturer((Manufacturer))-.->Customer((Customer))
+   Customer((Customer))-.->Manufacturer((Manufacturer))
 
 ```
 
