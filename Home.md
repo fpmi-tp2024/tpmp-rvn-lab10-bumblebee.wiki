@@ -10,6 +10,7 @@ Links to other pages:
 - **[Functionality](https://github.com/fpmi-tp2024/tpmp-rvn-lab10-bumblebee/wiki/Functionality)**: Learn more about user cases of our application.
 - **[Interface](https://github.com/fpmi-tp2024/tpmp-rvn-lab10-bumblebee/wiki/Interface)**: Explore the appearance of our application.
 - **[Specification](https://github.com/fpmi-tp2024/tpmp-rvn-lab10-bumblebee/wiki/Specification)**: Reach out to the backend of our application.
+- **[Glossary](https://github.com/fpmi-tp2024/tpmp-rvn-lab10-bumblebee/wiki/Glossary)**: Get acquianted to the background of our application.
 
 Feel free to navigate to the linked pages above to learn more about our delivery company project!
 
