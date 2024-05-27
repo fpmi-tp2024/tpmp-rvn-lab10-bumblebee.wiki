@@ -1,24 +1,36 @@
 # Specification
 
-## Project Objects
+`🚚 Delivery Dynamics. Empowering Your Deliveries.`
 
-### User Object
+> Welcome to the heart of our operations where precision meets efficiency. Our Specification page outlines the core mechanics that drive our delivery success.    
+> - Innovative Routing: Harnessing advanced algorithms to ensure timely deliveries.    
+> - Packaging Perfection: Tailoring solutions for secure and pristine package conditions.    
+> - Fleet Features: Showcasing our state-of-the-art vehicles designed for reliability.      
+> - Customer Connect: Prioritizing seamless communication for an unparalleled service experience.
+       
+> _Let’s deliver excellence together._
 
-Variables:
-- **`login`**, represents user's login;
-- **`password`**, represents user's password;
-- **`status`**, represents user's status.
+***
 
-Functions:
-- **`register()`** - function for registering user in the system, returns bool-status of success;
-- **`authorization()`** - function for checking the status of user in the system, returns status.
+`Project Objects`
 
-Enumeration (Status):
-- **`GUEST: 0`** - guest of the system, observing rights;
-- **`CUSTOMER: 1`** - user-customer of the system, observing & shopping rights;
-- **`MANUFACTURER: 2`** - user-manufacturer of the system, observing & offering rights.
+> ### User Object
 
-### Class diagram
+> Variables:
+> - **login**, represents user's login;
+> - **password**, represents user's password;
+> - **status**, represents user's status.
+
+> Functions:
+> - **register()** - function for registering user in the system, returns bool-status of success;
+> - **authorization()** - function for checking the status of user in the system, returns status.
+
+> Enumeration (Status):
+> - **GUEST: 0** - guest of the system, observing rights;
+> - **CUSTOMER: 1** - user-customer of the system, observing & shopping rights;
+> - **MANUFACTURER: 2** - user-manufacturer of the system, observing & offering rights.
+
+> ### Class diagram
 
 ```mermaid
 
@@ -47,13 +59,13 @@ User <-- "1" Status
 
 ```
 
-## Project Components
+***
+
+`Project Components`
+
+> ### Component diagram
 
 ```mermaid
-
----
-title: Component diagram
----
 
 classDiagram
 
@@ -67,19 +79,19 @@ classDiagram
 
 ```
 
-```mermaid
+> ### File diagram
 
----
-title: File diagram
----
+```mermaid
 
 flowchart TD
 
 ```
 
-## Project Database
+***
 
-### Database diagram
+`Project Database`
+
+> ### Database diagram
 
 ```mermaid
 
