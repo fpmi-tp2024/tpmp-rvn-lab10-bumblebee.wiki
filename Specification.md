@@ -103,6 +103,10 @@ subgraph Project
     File_6[LoginViewController.swift]
     File_7[SignUpViewController.swift]
     File_8[AddingUserInfo.swift]
+    File_9[AddProductViewController.swift] 
+    File_12[ProfileViewController.swift]
+    File_10[CustomerController.swift]
+    File_11[VendorController.swift]   
     File_3[Info.plist] 
 
     subgraph Base.lproj
@@ -118,15 +122,18 @@ subgraph Project
         File_202[AppIcon.appiconset/Contents.json]
         File_203[logo.imageset/Contents.json]
         File_204[logo.imageset/Amazon_logo.svg] 
+        File_205[add.imageset/Contents.json]
+        File_206[add.imageset/559530-200.svg] 
   
-        File_200 ~~~ File_201 & File_202 & File_203 & File_204
-    end
+        File_200 ~~~ File_201 & File_202 & File_203 & File_204 & File_205 & File_206
+    end 
 
     File_1 & File_2 -.-> File_4
     File_4 -.-> File_6
-    File_6 -.-> File_7
-    File_7 -.-> File_5
-    File_7 -.-> File_8
+    File_6 -.-> File_7 & File_12
+    File_7 -.-> File_8 & File_5
+    File_12 -.-> File_11 & File_10
+    File_11 -.-> File_9
 end
 
 File_01[[UIKit]] & File_02[[Foundation]] --> File_1[AppDelegate.swift] 
@@ -136,7 +143,10 @@ File_01[[UIKit]] --> File_5[PolicyViewController.swift]
 File_01[[UIKit]] --> File_6[LoginViewController.swift]
 File_01[[UIKit]] --> File_7[SignUpViewController.swift]
 File_01[[UIKit]] & File_02[[Foundation]] & File_03[[Core Data]] & File_04[[Core Location]] --> File_8[AddingUserInfo.swift]
-
+File_01[[UIKit]] --> File_9[AddProductViewController.swift] 
+File_01[[UIKit]] --> File_11[VendorController.swift]   
+File_01[[UIKit]] --> File_10[CustomerController.swift]
+File_01[[UIKit]] --> File_12[ProfileViewController.swift]
 
 
 ```
