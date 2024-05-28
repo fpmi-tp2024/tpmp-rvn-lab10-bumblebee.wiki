@@ -1,6 +1,6 @@
 # Functionality
 
-`🐝 Welcome to Bumblebee Delivery Solutions`
+## `🐝 Welcome to Bumblebee Delivery Solutions`
 
 > Effortless Shipping, Reliable Service.         
 At Bumblebee Delivery Solutions, we’re committed to providing you with fast, efficient, and dependable delivery services. Our cutting-edge technology ensures your packages are delivered on time, every time.
@@ -12,7 +12,7 @@ At Bumblebee Delivery Solutions, we’re committed to providing you with fast, e
 
 ***
 
-`Use-case`
+## `Use-case`
 
 ```mermaid
 
@@ -53,7 +53,7 @@ flowchart TD;
 
 ***
 
-`Sequences of Use`
+## `Sequences of Use`
 
 ```mermaid
 
@@ -120,6 +120,6 @@ Customer->>Application: login
 
 ***
 
-`🚀 Get Started`
+## `🚀 Get Started`
 
 > Join the Bumblebee hive and experience the pinnacle of delivery services. Sign up today and let us take the weight off your shoulders!
