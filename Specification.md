@@ -211,3 +211,27 @@ classDiagram
    CUSTOMER --|> PRODUCT
 
 ```
+
+***
+
+## `Project Build`
+
+> ### Environment Setup:
+> - Ensure you have the latest version of XCode and Cocoa Touch installed.
+> - Clone the repository using `git clone https://github.com/fpmi-tp2024/tpmp-rvn-lab10-bumblebee.git`.  
+> - Navigate to the project directory with `cd ./tpmp-rvn-lab10-bumblebee`.     
+       
+> ### Building the Project:     
+> 
+>           cd ./Amazon
+>           scheme_list=$(xcodebuild -list -json | tr -d "\n")
+>           default=$(echo $scheme_list | ruby -e "require 'json'; puts JSON.parse(STDIN.gets)['project']['targets'][0]")
+>           echo $default | cat >default
+>           echo Using default scheme: $default
+>           # xcrun xctrace returns via stderr, not the expected stdout (see https://developer.apple.com/forums/thread/663959)
+>           device=`xcrun xctrace list devices 2>&1 | grep -oE 'iPhone.*?[^\(]+' | head -1 | awk '{=;print}' | sed -e "s/ Simulator$//"`
+>           if [ $scheme = default ]; then scheme=$(cat default); fi
+>           if [ "`ls -A | grep -i \\.xcworkspace\$`" ]; then filetype_parameter="workspace" && file_to_build="`ls -A | grep -i \\.xcworkspace\$`"; else filetype_parameter="project" && file_to_build="`ls -A | grep -i \\.xcodeproj\$`"; fi
+>           file_to_build=`echo $file_to_build | awk '{=;print}'`
+>           xcodebuild build-for-testing -scheme "$scheme" -"$filetype_parameter" "$file_to_build" -destination "platform=$platform,name=$device"
+> 
