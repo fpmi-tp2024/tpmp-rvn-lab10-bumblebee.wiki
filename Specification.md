@@ -3,10 +3,10 @@
 `🚚 Delivery Dynamics. Empowering Your Deliveries.`
 
 > Welcome to the heart of our operations where precision meets efficiency. Our Specification page outlines the core mechanics that drive our delivery success.    
-> - Innovative Routing: Harnessing advanced algorithms to ensure timely deliveries.    
-> - Packaging Perfection: Tailoring solutions for secure and pristine package conditions.    
-> - Fleet Features: Showcasing our state-of-the-art vehicles designed for reliability.      
-> - Customer Connect: Prioritizing seamless communication for an unparalleled service experience.
+> - **Innovative Routing**: Harnessing advanced algorithms to ensure timely deliveries.    
+> - **Packaging Perfection**: Tailoring solutions for secure and pristine package conditions.    
+> - **Fleet Features**: Showcasing our state-of-the-art vehicles designed for reliability.      
+> - **Customer Connect**: Prioritizing seamless communication for an unparalleled service experience.
        
 > _Let’s deliver excellence together._
 
