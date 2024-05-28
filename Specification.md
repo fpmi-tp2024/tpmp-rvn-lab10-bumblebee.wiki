@@ -83,7 +83,55 @@ classDiagram
 
 ```mermaid
 
-flowchart TD
+flowchart LR
+
+subgraph SDK
+    File_01[[UIKit]]
+    File_02[[Foundation]]
+    File_03[[Core Data]]
+    File_04[[Core Location]]
+
+end
+ 
+subgraph Project
+    File_1[AppDelegate.swift]
+    File_2[SceneDelegate.swift]
+    File_4[ViewController.swift]
+    File_5[PolicyViewController.swift]
+    File_6[LoginViewController.swift]
+    File_7[SignUpViewController.swift]
+    File_8[AddingUserInfo.swift]
+    File_3[Info.plist] 
+
+    subgraph Base.lproj
+        File_101[Main.storyboard]
+        File_102[LaunchScreen.storyboard]
+    end
+
+    subgraph Assets.xassets
+        direction LR   
+
+        File_200[Contents.json]
+        File_201[AccentColor.colorset/Contents.json]
+        File_202[AppIcon.appiconset/Contents.json]
+        File_203[logo.imageset/Contents.json]
+        File_204[logo.imageset/Amazon_logo.svg] 
+  
+        File_200 ~~~ File_201 & File_202 & File_203 & File_204
+    end
+
+    File_5 & File_6 -.- File_7
+end
+
+File_01[[UIKit]] & File_02[[Foundation]] --> File_1[AppDelegate.swift] 
+File_01[[UIKit]] --> File_2[SceneDelegate.swift]
+File_01[[UIKit]] & File_03[[Core Data]] --> File_4[ViewController.swift]
+File_01[[UIKit]] --> File_5[PolicyViewController.swift]
+File_01[[UIKit]] --> File_6[LoginViewController.swift]
+File_01[[UIKit]] --> File_7[SignUpViewController.swift]
+File_01[[UIKit]] & File_02[[Foundation]] & File_03[[Core Data]] & File_04[[Core Location]] --> File_8[AddingUserInfo.swift]
+
+
 
 ```
 
