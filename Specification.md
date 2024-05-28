@@ -94,6 +94,8 @@ subgraph SDK
 end
  
 subgraph Project
+    direction LR
+
     File_1[AppDelegate.swift]
     File_2[SceneDelegate.swift]
     File_4[ViewController.swift]
@@ -120,7 +122,11 @@ subgraph Project
         File_200 ~~~ File_201 & File_202 & File_203 & File_204
     end
 
-    File_5 & File_6 -.- File_7
+    File_1 & File_2 -.-> File_4
+    File_4 -.-> File_6
+    File_6 -.-> File_7
+    File_7 -.-> File_5
+    File_7 -.-> File_8
 end
 
 File_01[[UIKit]] & File_02[[Foundation]] --> File_1[AppDelegate.swift] 
