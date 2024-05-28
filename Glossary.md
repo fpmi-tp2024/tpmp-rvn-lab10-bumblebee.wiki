@@ -1,3 +1,7 @@
+# Glossary
+
+## `Terms`
+
 **Product**
 > This refers to any item, either physical or digital, that is available for purchase within the app. These items can range from books and electronics to digital services or subscriptions.
 
