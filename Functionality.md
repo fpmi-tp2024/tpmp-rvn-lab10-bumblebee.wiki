@@ -50,15 +50,23 @@ flowchart TD;
 
 ```
 
-
 ***
 
 ## `Sequences of Use`
 
+> ### Customer usage
+> Actors: Customer, System
+> Flow of Events:
+> 1. **Initiation**: The customer initiates a transaction by requesting a service from the system.
+> 2. **System Response**: The system responds with the required information or action, prompting the next step from the customer.
+> 3. **Customer Action**: The customer provides necessary details or performs an action required by the system.
+> 4. **Confirmation**: The system processes the customer’s input and confirms the transaction or action.
+> 5. **Completion**: The transaction or interaction is completed, and the system provides a final response or outcome to the customer.
+
 ```mermaid
 
 ---
-title: Sequence diagram
+title: Customer-sequence diagram
 ---
 
 sequenceDiagram
@@ -112,6 +120,58 @@ Customer->>Application: login
                 else fail
                     Application-->>Customer: error message
                 end
+            end
+        end
+    end
+
+```
+
+> ### Manufacturer usage
+> Actors: Manufacturer, System
+> Flow of Events:
+> 1. **Initiation**: The manufacturer initiates a transaction by requesting a service from the system.
+> 2. **System Response**: The system responds with the required information or action, prompting the next step from the manufacturer.
+> 3. **Customer Action**: The manufacturer provides necessary details or performs an action required by the system.
+> 4. **Confirmation**: The system processes the manufacturer's input and confirms the transaction or action.
+> 5. **Completion**: The transaction or interaction is completed, and the system provides a final response or outcome to the manufacturer.
+
+```mermaid
+
+---
+title: Manufacturer-sequence diagram
+---
+
+sequenceDiagram
+
+Manufacturer->>Application: login
+    par Verification
+        loop hourly
+            Application->>+Manufacturer: check login
+            Manufacturer-->>-Application: login
+            alt success
+                Application-->>Manufacturer: continue session
+            else fail
+                Application-->>Manufacturer: finish session
+            end
+        end
+    and Session
+        Manufacturer-->>+Application: session
+        par interact shopping
+            Manufacturer-->>Application: add a product
+            alt success
+                Application-->>Database: update info
+            else fail
+                Application-->>Manufacturer: error message
+            end
+        and interact map
+            Manufacturer-->>Application: show shop-mapping
+            Application-->>Manufacturer: shop-mapping view
+        and interact profile
+            Manufacturer-->>Application: edit a profile
+            alt success
+                Application-->>Database: update info
+            else fail
+                Application-->>Manufacturer: error message
             end
         end
     end
