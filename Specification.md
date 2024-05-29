@@ -332,28 +332,25 @@ File_01[[UIKit]] --> File_12[ProfileViewController.swift]
 
 classDiagram
 
-       class CUSTOMER {
-           + id : PRIMARY INTEGER
-           + login : TEXT
-           + password : TEXT
-           + address : TEXT
-       }
-       
-       class MANUFACTURER {
-           + id : PRIMARY INTEGER
-           + login : TEXT
-           + password : TEXT
-           + name : TEXT
-           + description : TEXT
-           + address : TEXT
+       class USER {
+           + @nonobjc public class func fetchRequest() -> NSFetchRequest<User>
+           + birthday: Date?
+           + email: String?
+           + id: Int16
+           + password: String?
+           + status: Int16
+           + username: String?
+           + adress: String?
        }
 
        class PRODUCT {
-           + id : PRIMARY INTEGER
-           + name : TEXT
-           + description : TEXT
-           + price : REAL
-           + manufacturer: INTEGER
+           + @nonobjc public class func fetchRequest() -> NSFetchRequest<ProductItem
+           + id: UUID?
+           + image: String?
+           + name: String?
+           + price: String?
+           + prodDescription: String?
+           + amount: Int16
        }
 
        class RELATIONS {
@@ -374,12 +371,15 @@ classDiagram
            + type : TEXT
            + description : TEXT
        }
-
-   MANUFACTURER <|-- PRODUCT
+ 
+   note for USER "Differs into MANUFACTURER and CUSTOMER"
+   USER <|-- PRODUCT
    PRODUCT <|-- RECEIPT
-   CUSTOMER --|> RELATIONS
+   USER --|> RELATIONS
    RECEIPT <|-- RELATIONS
-   CUSTOMER --|> PRODUCT
+   USER --|> PRODUCT
+
+   CONFIG -- USER
 
 ```
 
