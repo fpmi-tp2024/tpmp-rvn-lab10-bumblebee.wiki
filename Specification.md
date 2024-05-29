@@ -14,21 +14,108 @@
 
 ## `Project Objects`
 
-> ### User Object
-
+> ### AppDelegate Object
+>
 > Variables:
-> - **login**, represents user's login;
-> - **password**, represents user's password;
-> - **status**, represents user's status.
-
+> - **persistentContainer**, represents the persistent container for the application.
+>
 > Functions:
-> - **register()** - function for registering user in the system, returns bool-status of success;
-> - **authorization()** - function for checking the status of user in the system, returns status.
+> - **application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?)** - function for handling the launch of the application, returns a boolean indicating success;
+> - **application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions)** - function for handling the configuration of a new scene session;
+> - **application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>)** - function for handling the discarding of a scene session;
+> - **saveContext()** - function for saving the context of the application.
 
-> Enumeration (Status):
-> - **GUEST: 0** - guest of the system, observing rights;
-> - **CUSTOMER: 1** - user-customer of the system, observing & shopping rights;
-> - **MANUFACTURER: 2** - user-manufacturer of the system, observing & offering rights.
+> ### SceneDelegate Object
+>
+> Variables:
+> - **window** - represents the window of the application;
+>
+> Functions:
+> - **scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions)** - function for handling the connection of a new scene;
+> - **sceneDidDisconnect(_ scene: UIScene)** - function for handling the disconnection of a scene;
+> - **sceneDidBecomeActive(_ scene: UIScene)** - function for handling the activation of a scene;
+> - **sceneWillResignActive(_ scene: UIScene)** - function for handling the resignation of a scene;
+> - **sceneWillEnterForeground(_ scene: UIScene)** - function for handling a scene entering the foreground;
+> - **sceneDidEnterBackground(_ scene: UIScene)** - function for handling a scene entering the background.
+
+> ### ViewController Object
+>
+> Functions:
+> - **viewDidLoad()** - function for handling the loading of the view.
+
+> ### LoginViewController Object
+>
+> Variables:
+> - **UsernameLogTF** - represents the text field for the username during login;
+> - **PasswordlogTF** - represents the text field for the password during login;
+> - **IDLogTF** - represents the text field for the ID during login.
+>
+> Functions:
+> - **viewDidLoad()** - function for handling the loading of the view;
+> - **LoginTap(_ sender: Any)** - function for handling the login tap event;
+> - **SignUpTap(_ sender: Any)** - function for handling the sign up tap event.
+
+> ### SignUpViewController Object
+>
+> Variables:
+> - **incEmail** - represents the incorrect email label;
+> - **incPassword** - represents the incorrect password label;
+> - **mismatchPasswords** - represents the mismatch passwords label;
+> - **statusSwitch** - represents the status switch control;
+> - **createButton** - represents the create button control;
+> - **usernameTF** - represents the text field for the username during sign up;
+> - **emailTF** - represents the text field for the email during sign up;
+> - **passwordTF** - represents the text field for the password during sign up;
+> - **secondPasswordTF** - represents the text field for the second password during sign up;
+> - **date** - represents the date picker control;
+>
+> Functions:
+> - **viewDidLoad()** - function for handling the loading of the view.
+> - **emailEntering(_ sender: Any)** - function for handling the email entering event.
+> - **passwordEntering(_ sender: Any)** - function for handling the password entering event.
+> - **secondPasswordEntering(_ sender: Any)** - function for handling the second password entering event.
+> - **termsTap(_ sender: Any)** - function for handling the terms tap event.
+> - **createTap(_ sender: Any)** - function for handling the create tap event.
+> - **resetForm()** - function for resetting the form.
+
+> ### PolicyViewController Object
+>
+> Functions:
+> - **viewDidLoad()** - function for handling the loading of the view;
+> - **xMarkTap(_ sender: Any)** - function for handling the tap event on the x mark.
+
+> ### ProfileViewController Object
+>
+> Functions:
+> - **viewDidLoad()** - function for handling the loading of the view.
+
+> ### CustomerViewController Object
+>
+> Functions:
+> - **viewDidLoad()** - function for handling the loading of the view.
+
+> ### VendorViewController Object
+>
+> Functions:
+> - **viewDidLoad()** - function for handling the loading of the view.
+
+> ### AddProductViewController Object
+>
+> Variables:
+> - **addNameTF** - represents the text field for adding the name of the product.
+> - **addCharTF** - represents the text field for adding the characteristics of the product.
+> - **addPriceTF** - represents the text field for adding the price of the product.
+> - **productImageView** - represents the image view for the product.
+> - **addAmountTF** - represents the text field for adding the amount of the product.
+>
+> Functions:
+> - **viewDidLoad()** - function for handling the loading of the view.
+> - **addImageTap(_ sender: Any)** - function for handling the tap event on the add image button.
+> - **imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any])** - function for handling the selection of an image from the image picker.
+> - **imagePickerControllerDidCancel(_ picker: UIImagePickerController)** - function for handling the cancellation of the image picker.
+> - **showImage(selectedSource: UIImagePickerController.SourceType)** - function for showing the selected image.
+> - **addProductToGalleryTap(_ sender: Any)** - function for handling the tap event on the add product to gallery button.
+> - **addProduct(name: String?, characteristics: String?, price: String?, image: String?, amount: Int?)** - function for adding a product with the given parameters.
 
 > ### Class diagram
 
