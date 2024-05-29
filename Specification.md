@@ -75,7 +75,18 @@ classDiagram
             <<component>>
         }
 
+        class User {
+            <<component>>
+        }
+
+        class Database {
+            <<component>>
+        }
+
     }
+
+    User "*" --> System 
+    Database "1" --> System
 
 ```
 
@@ -90,7 +101,6 @@ subgraph SDK
     File_02[[Foundation]]
     File_03[[Core Data]]
     File_04[[Core Location]]
-
 end
  
 subgraph Project
@@ -123,9 +133,11 @@ subgraph Project
         File_203[logo.imageset/Contents.json]
         File_204[logo.imageset/Amazon_logo.svg] 
         File_205[add.imageset/Contents.json]
-        File_206[add.imageset/559530-200.svg] 
+        File_206[add.imageset/addImage.svg] 
+        File_207[icon.imageset/Contents.json] 
+        File_208[icon.imageset/icon.svg] 
   
-        File_200 ~~~ File_201 & File_202 & File_203 & File_204 & File_205 & File_206
+        File_200 ~~~ File_201 & File_202 & File_203 & File_204 & File_205 & File_206 & File_207 & File_208
     end 
 
     File_1 & File_2 -.-> File_4
