@@ -34,28 +34,100 @@
 
 ```mermaid
 
----
-title: Object diagram
----
-
 classDiagram
 
-class Status {
-    <<enumeration>>
-    GUEST
-    CUSTOMER
-    MANUFACTURER
+class AppDelegate {
+    +persistentContainer: NSPersistentContainer
+    +application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) Bool
+    +application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) UISceneConfiguration
+    +application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>)
+    +saveContext()
 }
 
-class User {
-    -login : string
-    -password : string
-    -status: Status
-    +register() bool
-    +authorization() Status
+class SceneDelegate {
+    +window: UIWindow?
+    +scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions)
+    +sceneDidDisconnect(_ scene: UIScene)
+    +sceneDidBecomeActive(_ scene: UIScene)
+    +sceneWillResignActive(_ scene: UIScene)
+    +sceneWillEnterForeground(_ scene: UIScene)
+    +sceneDidEnterBackground(_ scene: UIScene)
 }
 
-User <-- "1" Status
+class ViewController {
+    +viewDidLoad() 
+}
+
+class LoginViewController {
+    +UsernameLogTF: UITextField!
+    +PasswordlogTF: UITextField!
+    +IDLogTF: UITextField!
+    +viewDidLoad()
+    +LoginTap(_ sender: Any)
+    +SignUpTap(_ sender: Any)
+}
+
+class SignUpViewController {
+    +incEmail: UILabel!
+    +incPassword: UILabel!
+    +mismatchPasswords: UILabel!
+    +statusSwitch: UISegmentedControl!
+    +createButton: UIButton!
+    +usernameTF: UITextField!
+    +emailTF: UITextField!
+    +passwordTF: UITextField!
+    +secondPasswordTF: UITextField!
+    +date: UIDatePicker!
+    +viewDidLoad()
+    +emailEntering(_ sender: Any)
+    +passwordEntering(_ sender: Any)
+    +secondPasswordEntering(_ sender: Any)
+    +termsTap(_ sender: Any)
+    +createTap(_ sender: Any)
+    +resetForm() 
+}
+
+class PolicyViewController {
+    +viewDidLoad()
+    +xMarkTap(_ sender: Any) 
+}
+
+class ProfileViewController {
+    +viewDidLoad()
+}
+
+class CustomerViewController {
+    +viewDidLoad()
+}
+
+class VendorViewController {
+    +viewDidLoad()
+}
+
+class AddProductViewController {
+    +addNameTF: UITextField!
+    +addCharTF: UITextField!
+    +addPriceTF: UITextField!
+    +productImageView: UIImageView!
+    +addAmountTF: UITextField!
+    +viewDidLoad()
+    +addImageTap(_ sender: Any)
+    +imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any])
+    +imagePickerControllerDidCancel(_ picker: UIImagePickerController) 
+    +showImage(selectedSource: UIImagePickerController.SourceType)
+    +addProductToGalleryTap(_ sender: Any)
+    +addProduct(name: String?, characteristics: String?, price: String?, image: String?, amount: Int?)
+}
+
+AppDelegate .. SceneDelegate
+ViewController .. LoginViewController
+LoginViewController .. SignUpViewController
+LoginViewController .. ProfileViewController
+SignUpViewController .. PolicyViewController
+ProfileViewController .. CustomerViewController
+ProfileViewController .. VendorViewController
+VendorViewController .. AddProductViewController
+
 
 ```
 
