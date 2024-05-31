@@ -131,7 +131,7 @@ Customer->>Application: login
 > Flow of Events:
 > 1. **Initiation**: The manufacturer initiates a transaction by requesting a service from the system.
 > 2. **System Response**: The system responds with the required information or action, prompting the next step from the manufacturer.
-> 3. **Customer Action**: The manufacturer provides necessary details or performs an action required by the system.
+> 3. **Manufacturer Action**: The manufacturer provides necessary details or performs an action required by the system.
 > 4. **Confirmation**: The system processes the manufacturer's input and confirms the transaction or action.
 > 5. **Completion**: The transaction or interaction is completed, and the system provides a final response or outcome to the manufacturer.
 
