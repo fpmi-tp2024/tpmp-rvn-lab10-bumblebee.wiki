@@ -192,18 +192,94 @@ class VendorViewController {
 }
 
 class AddProductViewController {
+    +scroll: UIScrollView!
+    +myView: UIView!
     +addNameTF: UITextField!
     +addCharTF: UITextField!
     +addPriceTF: UITextField!
     +productImageView: UIImageView!
     +addAmountTF: UITextField!
     +viewDidLoad()
+    +viewDidLayoutSubviews()
     +addImageTap(_ sender: Any)
     +imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any])
     +imagePickerControllerDidCancel(_ picker: UIImagePickerController) 
     +showImage(selectedSource: UIImagePickerController.SourceType)
     +addProductToGalleryTap(_ sender: Any)
     +addProduct(name: String?, characteristics: String?, price: String?, image: String?, amount: Int?)
+}
+
+class CartCollectionView {
+    +indexPath: IndexPath?
+    +product: exactProd?
+    +productsCollection: UICollectionView?
+    +nameLabel: UILabel!
+    +priceLabel: UILabel!
+    +imageView: UIImageView!
+    +deleteButtonTap(_ sender: Any)
+    +deleteItemFromCollectionView(at indexPath: IndexPath, in collectionView: UICollectionView)
+} 
+
+class CartViewController {
+    +cartView: UICollectionView!
+    +costLabel: UILabel!
+    +viewDidLoad()
+    +orderButtonTap(_ sender: Any)
+    +collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) Int
+    +collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) CGSize
+    +collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) UICollectionViewCell
+}
+
+class GalleryViewController {
+    +InfoList: NSDIctionary
+    +productsCollection: UICollectionView!
+    +viewDidLoad()
+    +prepare(for segue: UIStoryboardSegue, sender: Any?) 
+    +collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) Int
+    +collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) UICollectionViewCell
+    +collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) CGSize
+    +collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath)
+}
+
+class LocationManager {
+    +locationManager: CLLocationManager
+    +exposedLocation: CLLocation?
+    +init()
+    +prepare(for segue: UIStoryboardSegue, sender: Any?) 
+    +locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus)
+    +getPlace(for location: CLLocation, completion: @escaping (CLPlacemark?) -> Void)
+    +getLocation(forPlaceCalled name: String, completion: @escaping(CLLocation?) -> Void)
+}
+
+class MapViewController {
+    +locationManager = LocationManager()
+    +editableLabel: UILabel!
+    +mapView: MKMapView!
+    +viewDidLoad()
+    +mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView)
+    +markLocation(title: String, location: CLLocation)
+}
+
+class ProductGalleryCollectionViewCell {
+    +productImage: UIImageView!
+    +nameLabel: UILabel!
+    +priceLabel: UILabel!
+    +addButton: UIButton!
+    +addToCartTap(_ sender: Any) 
+}
+
+class ProductViewController {
+    +exactProductImage: UIImageView!
+    +exactProductName: UILabel!
+    +exactProductDescription: UILabel!
+    +exactProductPrice: UILabel!
+    +addButton: UIButton!
+    +amountLabel: UILabel!
+    +stepper: UIStepper!
+    +selectedProduct: NSDictionary?
+    +viewDidLoad()
+    +stepperValueChanged(_ sender: Any)
+    +addToCartTap(_ sender: Any)
 }
 
 AppDelegate .. SceneDelegate
