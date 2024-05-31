@@ -318,13 +318,25 @@ class ProductViewController {
 }
 
 AppDelegate .. SceneDelegate
+AppDelegate .. ViewController
+SceneDelegate .. ViewController
 ViewController .. LoginViewController
 LoginViewController .. SignUpViewController
 LoginViewController .. ProfileViewController
 SignUpViewController .. PolicyViewController
 ProfileViewController .. CustomerViewController
 ProfileViewController .. VendorViewController
+CustomerViewController .. CartViewController
+CustomerViewController .. MapViewController
+CartViewController ..ThankYouViewController
+CartViewController .. CartCollectionView
+VendorViewController .. MapViewController
+MapViewController .. Location Manager
 VendorViewController .. AddProductViewController
+VendorViewController .. ProductViewController
+ProductViewController .. GalleryViewController
+GalleryViewController .. ProductGalleryCollectionViewCell
+
 
 
 ```
