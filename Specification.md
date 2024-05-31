@@ -495,10 +495,12 @@ classDiagram
 flowchart LR
 
 subgraph SDK
+    File_05[[MapKit]]
     File_01[[UIKit]]
     File_02[[Foundation]]
     File_03[[Core Data]]
     File_04[[Core Location]]
+    File_06[[MobileCoreServices]]
 end
  
 subgraph Project
@@ -515,7 +517,18 @@ subgraph Project
     File_12[ProfileViewController.swift]
     File_10[CustomerController.swift]
     File_11[VendorController.swift]   
+    File_23[CartCollectionView.swift]
+    File_13[ChooseImage.swift]
+    File_14[GalleryViewController.swift]
+    File_15[LocationManager.swift]
+    File_16[MapViewController.swift]
+    File_17[ProductGalleryCollectionViewCell.swift]
+    File_18[ProductViewController.swift]
+    File_20[ProfileViewController.swift]
+    File_21[ThankYouViewController.swift]
+    File_22[AddToCart.swift]
     File_3[Info.plist] 
+    File_19[Products.plist]
 
     subgraph Base.lproj
         File_101[Main.storyboard]
@@ -534,9 +547,20 @@ subgraph Project
         File_206[add.imageset/addImage.svg] 
         File_207[icon.imageset/Contents.json] 
         File_208[icon.imageset/icon.svg] 
+        File_209[./products/...]
   
-        File_200 ~~~ File_201 & File_202 & File_203 & File_204 & File_205 & File_206 & File_207 & File_208
+        File_200 & File_209 ~~~ File_201 & File_202 & File_203 & File_204 & File_205 & File_206 & File_207 & File_208
     end 
+
+    subgraph *.lproj
+        direction LR
+
+        File_301[en.lproj/*.strings]
+        File_302[ru.lproj/*.strings]
+        File_303[es.lproj/*.strings]
+    end
+
+    *.lproj --> File_4
 
     File_1 & File_2 -.-> File_4
     File_4 -.-> File_6
@@ -544,11 +568,16 @@ subgraph Project
     File_7 -.-> File_8 & File_5
     File_12 -.-> File_11 & File_10
     File_11 -.-> File_9
+    File_8 & File_20 -.-> File_13
+    File_10 -.-> File_23 & File_16 & File_18 & File_20
+    File_18 & File_14 -.-> File_17
+    File_22 -.-> File_23
+    File_23 -.-> File_21
 end
 
 File_01[[UIKit]] & File_02[[Foundation]] --> File_1[AppDelegate.swift] 
 File_01[[UIKit]] --> File_2[SceneDelegate.swift]
-File_01[[UIKit]] & File_03[[Core Data]] --> File_4[ViewController.swift]
+File_01[[UIKit]] & File_03[[Core Data]] & File_06[[MobileCoreServices]] --> File_4[ViewController.swift]
 File_01[[UIKit]] --> File_5[PolicyViewController.swift]
 File_01[[UIKit]] --> File_6[LoginViewController.swift]
 File_01[[UIKit]] --> File_7[SignUpViewController.swift]
@@ -557,7 +586,16 @@ File_01[[UIKit]] --> File_9[AddProductViewController.swift]
 File_01[[UIKit]] --> File_11[VendorController.swift]   
 File_01[[UIKit]] --> File_10[CustomerController.swift]
 File_01[[UIKit]] --> File_12[ProfileViewController.swift]
-
+File_01[[UIKit]] --> File_23[CartCollectionView.swift]
+File_01[[UIKit]] & File_02[[Foundation]] --> File_13[ChooseImage.swift]
+File_01[[UIKit]] & File_02[[Foundation]] & File_04[[Core Location]] --> File_14[GalleryViewController.swift]
+File_01[[UIKit]] & File_03[[Core Data]] & File_04[[Core Location]] & File_05[[MapKit]] --> File_15[LocationManager.swift]
+File_01[[UIKit]] --> File_16[MapViewController.swift]
+File_01[[UIKit]] --> File_17[ProductGalleryCollectionViewCell.swift]
+File_01[[UIKit]] --> File_18[ProductViewController.swift]
+File_01[[UIKit]] & File_03[[Core Data]] --> File_20[ProfileViewController.swift]
+File_01[[UIKit]] --> File_21[ThankYouViewController.swift]
+File_01[[UIKit]] --> File_22[AddToCart.swift]
 
 ```
 
@@ -591,34 +629,10 @@ classDiagram
            + prodDescription: String?
            + amount: Int16
        }
-
-       class RELATIONS {
-           + id : PRIMARY INTEGER
-           + code : TEXT
-           + customer : INTEGER
-       }
-
-       class RECEIPT {
-           + id : PRIMARY INTEGER
-           + code: TEXT
-           + product: TEXT
-           + quantity: INTEGER
-       }
-       
-       class CONFIG {
-           + id : PRIMARY INTEGER
-           + type : TEXT
-           + description : TEXT
-       }
  
    note for USER "Differs into MANUFACTURER and CUSTOMER"
    USER <|-- PRODUCT
-   PRODUCT <|-- RECEIPT
-   USER --|> RELATIONS
-   RECEIPT <|-- RELATIONS
    USER --|> PRODUCT
-
-   CONFIG -- USER
 
 ```
 
