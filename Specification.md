@@ -180,7 +180,42 @@ class PolicyViewController {
 }
 
 class ProfileViewController {
+    +avatarProfile: UIImageView!
+    +usernameProfile: UILabel!
+    +emailProfile: UILabel!
+    +idProfile: UILabel!
+    +statusProfile: UILabel!
+    +birthdayProfile: UILabel!
+    +adressProfile: UILabel!
+    +editUsernameTF: UITextField!
+    +editEmailTF: UITextField!
+    +editAddressTF: UITextField!
+    +editPasswordTF: UITextField!
+    +leaveButton: UIButton!
+    +deleteButton: UIButton!
+    +editPhotoButton: UIButton!
+    +cantLabel: UILabel!
+    +cant2Label: UILabel!
+    +newBirthday: UIDatePicker!
+    +passwordLabel: UILabel!
+    +editProfileButton: UIButton!
+    +saveTest: UIButton!
     +viewDidLoad()
+    +editTapped(_ sender: Any)
+    +needToTapSave() 
+    +needToTapEdit()
+    +rewriteValues(id: Int16, newUsername: String?, newUsernameLabel: UILabel, newEmail: String?, newEmailLabel: UILabel, newBirthday: Date?, newBirthdayLabel: UILabel, newAddress: String?, newAddressLabel: UILabel, newPassword: String?) 
+    +editPhotoTap(_ sender: Any)
+    +leaveTap(_ sender: Any)
+    +deleteTap(_ sender: Any)
+    +fetchUser(withId id: Int16, in context: NSManagedObjectContext) User?
+    +saveTestTapped(_ sender: Any)
+}
+
+class ThankYouViewController {
+    +descrLabel: UILabel!
+    +viewDidLoad()
+    +onMainTap(_ sender: Any)
 }
 
 class CustomerViewController {
