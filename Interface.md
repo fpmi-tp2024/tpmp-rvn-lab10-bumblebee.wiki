@@ -22,7 +22,8 @@
 > _Get ready to dive into the magic._     
 > _one. two. free._
 
-![Frame 8](https://github.com/fpmi-tp2024/tpmp-rvn-lab10-bumblebee/assets/144615941/3cc84b46-02c5-47e3-9abd-54d1425e4772)
+![Frame 8](https://github.com/fpmi-tp2024/tpmp-rvn-lab10-bumblebee/assets/144615941/2d6b0219-c02d-4633-953a-b00e391bc0a7)
+
 
 
 
